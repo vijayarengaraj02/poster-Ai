@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PosterSplit — Extract Text & Images</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">Poster<span>Split</span></div>
+    <div class="nav-links">
+      <a href="#upload">Upload</a>
+      <a href="#history">History</a>
+      <a href="#about">About</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero" id="about">
+    <div class="hero-bg-circle"></div>
+    <div class="hero-bg-circle2"></div>
+    <h1>Upload a Poster.<br /><span>Extract Everything.</span></h1>
+    <p class="hero-sub">Upload any poster or image — we'll separate the <strong>text</strong> and <strong>images</strong> into clean, downloadable outputs using AI.</p>
+    <a href="#upload" class="btn-primary">Start Extracting ↓</a>
+  </section>
+
+  <!-- UPLOAD SECTION -->
+  <section class="upload-section" id="upload">
+    <div class="container">
+      <h2 class="section-title">Upload Your Poster</h2>
+      <p class="section-sub">Supports JPG, PNG, WEBP, PDF</p>
+
+      <div class="upload-box" id="uploadBox">
+        <input type="file" id="fileInput" accept="image/*,.pdf" hidden />
+        <div class="upload-icon">⬆</div>
+        <p class="upload-label">Drag & Drop or <span onclick="document.getElementById('fileInput').click()">Browse File</span></p>
+        <p class="upload-hint">Max size: 10MB</p>
+      </div>
+
+      <!-- Preview -->
+      <div class="preview-wrap" id="previewWrap" style="display:none;">
+        <img id="previewImg" src="" alt="Poster Preview" />
+        <div class="preview-info">
+          <p id="fileName">filename.jpg</p>
+          <button class="btn-remove" onclick="removeFile()">✕ Remove</button>
+        </div>
+      </div>
+
+      <div class="extract-options">
+        <label class="checkbox-label">
+          <input type="checkbox" id="extractText" checked />
+          <span>Extract Text</span>
+        </label>
+        <label class="checkbox-label">
+          <input type="checkbox" id="extractImages" checked />
+          <span>Extract Images</span>
+        </label>
+      </div>
+
+      <button class="btn-extract" id="extractBtn" onclick="handleExtract()" disabled>
+        <span id="btnText">Extract Now</span>
+        <div class="spinner" id="spinner" style="display:none;"></div>
+      </button>
+    </div>
+  </section>
+
+  <!-- RESULTS SECTION -->
+  <section class="results-section" id="results" style="display:none;">
+    <div class="container">
+      <h2 class="section-title">Extraction Results</h2>
+
+      <div class="results-grid">
+        <!-- TEXT RESULT -->
+        <div class="result-card" id="textCard">
+          <div class="result-header">
+            <span class="result-icon text-icon">T</span>
+            <h3>Extracted Text</h3>
+          </div>
+          <div class="result-body">
+            <textarea id="extractedText" readonly placeholder="Extracted text will appear here..."></textarea>
+          </div>
+          <div class="result-footer">
+            <button class="btn-copy" onclick="copyText()">📋 Copy Text</button>
+            <button class="btn-download" onclick="downloadText()">⬇ Download .txt</button>
+          </div>
+        </div>
+
+        <!-- IMAGE RESULT -->
+        <div class="result-card" id="imageCard">
+          <div class="result-header">
+            <span class="result-icon img-icon">🖼</span>
+            <h3>Extracted Image</h3>
+          </div>
+          <div class="result-body img-result-body">
+            <img id="extractedImage" src="" alt="Extracted Image" style="display:none;" />
+            <p id="noImageMsg" class="no-img-msg">No separate image detected</p>
+          </div>
+          <div class="result-footer">
+            <button class="btn-download" id="imgDownloadBtn" onclick="downloadImage()" style="display:none;">⬇ Download Image</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Save to History button -->
+      <div class="save-wrap">
+        <button class="btn-save" onclick="saveToHistory()">💾 Save to History</button>
+        <span id="saveMsg" style="display:none;" class="save-msg">✓ Saved!</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- HISTORY SECTION -->
+  <section class="history-section" id="history">
+    <div class="container">
+      <h2 class="section-title">Extraction History</h2>
+      <p class="section-sub">Your previously extracted posters</p>
+      <div id="historyGrid" class="history-grid">
+        <div class="empty-history">No history yet. Upload a poster to get started!</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <footer class="footer">
+    <p>Built with ❤ using <strong>Supabase</strong> + <strong>Claude AI</strong> &nbsp;|&nbsp; PosterSplit © 2025</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
